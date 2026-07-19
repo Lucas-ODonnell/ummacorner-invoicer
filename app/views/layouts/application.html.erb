@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Restaurant Invoicer</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <script>
+      function removeItem(btn) {
+        const row = btn.closest('.order-item');
+        row.querySelector('.destroy-field').value = 'true';
+        row.style.display = 'none';
+      }
+    </script>
+  <body>
+    <nav>
+      <a href="/">🍽 Restaurant</a>
+      <%= link_to "Orders", orders_path %>
+      <%= link_to "Customers", customers_path %>
+      <%= link_to "Menu", menu_items_path %>
+    </nav>
+    <div class="container">
+      <% if notice %><div class="notice"><%= notice %></div><% end %>
+      <% if alert %><div class="alert"><%= alert %></div><% end %>
+      <%= yield %>
+    </div>
+  </body>
+</html>

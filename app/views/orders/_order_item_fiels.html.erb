@@ -1,0 +1,27 @@
+<div class="order-item" style="display:grid; grid-template-columns: 2fr 2fr 1fr 1fr auto; gap:0.5rem; align-items:end; margin-bottom:0.5rem;">
+  <div>
+    <label>Item</label>
+    <%= f.select :menu_item_id, @menu_items.map { |m| [m.name + " ($#{'%.2f' % m.price})", m.id, { 'data-price': m.price }] }, { prompt: "Select item" }, onchange: "fillPrice(this)" %>
+  </div>
+  <div>
+    <label>Modifications</label>
+    <%= f.text_field :modifications, placeholder: "e.g. no onions" %>
+  </div>
+  <div>
+    <label>Qty</label>
+    <%= f.number_field :quantity, min: 1 %>
+  </div>
+  <div>
+    <label>Price</label>
+    <%= f.number_field :price_at_time, step: 0.01, min: 0 %>
+  </div>
+  <div>
+    <label>&nbsp;</label>
+    <% if f.object.persisted? %>
+      <%= f.hidden_field :_destroy, value: false, class: "destroy-field" %>
+      <button type="button" onclick="removeItem(this)" class="btn btn-danger">✕</button>
+    <% else %>
+      <button type="button" onclick="this.closest('.order-item').remove()" class="btn btn-danger">✕</button>
+    <% end %>
+  </div>
+</div>

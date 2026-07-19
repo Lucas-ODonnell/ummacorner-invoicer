@@ -1,0 +1,61 @@
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2><%= @order.invoice_number %></h2>
+    <div style="display:flex; gap:0.5rem;">
+      <%= link_to "Edit", edit_order_path(@order), class: "btn btn-primary" %>
+      <%= link_to "Print Invoice", invoice_order_path(@order), class: "btn btn-success" %>
+      <%= link_to "Delete", @order, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+    </div>
+  </div>
+
+  <p><strong>Customer:</strong> <%= link_to @order.customer.name, @order.customer %></p>
+  <p><strong>Date:</strong> <%= @order.placed_at.strftime('%B %d, %Y %I:%M %p') %></p>
+  <p><strong>Status:</strong> <span class="status-badge status-<%= @order.status %>"><%= @order.status %></span></p>
+  <% if @order.notes.present? %>
+    <p><strong>Notes:</strong> <%= @order.notes %></p>
+  <% end %>
+</div>
+
+<div class="card">
+  <h3>Update Status</h3>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+    <% Order.statuses.keys.each do |status| %>
+      <%= button_to status.capitalize, update_status_order_path(@order),
+          params: { status: status },
+          method: :patch,
+          class: "btn #{ @order.status == status ? 'btn-primary' : 'btn-secondary' }" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Order Items</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Modifications</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @order.order_items.includes(:menu_item).each do |item| %>
+        <tr>
+          <td><%= item.menu_item.name %></td>
+          <td><%= item.modifications %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= '%.2f' % item.price_at_time %></td>
+          <td>$<%= '%.2f' % (item.price_at_time * item.quantity) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4" style="text-align:right; font-weight:bold;">Total</td>
+        <td style="font-weight:bold;">$<%= '%.2f' % @order.total %></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

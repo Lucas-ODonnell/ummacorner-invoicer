@@ -1,0 +1,39 @@
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2>Orders</h2>
+    <%= link_to "New Order", new_order_path, class: "btn btn-primary" %>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Invoice #</th>
+        <th>Customer</th>
+        <th>Date</th>
+        <th>Items</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td><%= order.invoice_number %></td>
+          <td><%= order.customer.name %></td>
+          <td><%= order.placed_at.strftime('%b %d, %Y %I:%M %p') %></td>
+          <td><%= order.item_count %></td>
+          <td>$<%= '%.2f' % order.total %></td>
+          <td>
+            <span class="status-badge status-<%= order.status %>">
+              <%= order.status %>
+            </span>
+          </td>
+          <td>
+            <%= link_to "View", order, class: "btn btn-secondary" %>
+            <%= link_to "Invoice", invoice_order_path(order), class: "btn btn-success" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

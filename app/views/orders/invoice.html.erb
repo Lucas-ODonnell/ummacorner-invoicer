@@ -1,0 +1,51 @@
+<div class="header">
+  <div>
+    <h1>🍽 Umma's Corner</h1>
+    <p>9772 Garden Grove BL UNIT F</p>
+    <p>Tel: 714-681-4457</p>
+  </div>
+  <div style="text-align:right;">
+    <h2>INVOICE</h2>
+    <p><strong><%= @order.invoice_number %></strong></p>
+    <p><%= @order.placed_at.strftime('%B %d, %Y %I:%M %p') %></p>
+  </div>
+</div>
+
+<div style="margin-bottom:2rem;">
+  <h3>Bill To:</h3>
+  <p><strong><%= @order.customer.name %></strong></p>
+  <p><%= @order.customer.phone %></p>
+  <% if @order.customer.address.present? %>
+    <p><%= @order.customer.address %></p>
+  <% end %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Modifications</th>
+      <th>Qty</th>
+      <th>Unit Price</th>
+      <th>Subtotal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @order.order_items.includes(:menu_item).each do |item| %>
+      <tr>
+        <td><%= item.menu_item.name %></td>
+        <td><%= item.modifications %></td>
+        <td><%= item.quantity %></td>
+        <td>$<%= '%.2f' % item.price_at_time %></td>
+        <td>$<%= '%.2f' % (item.price_at_time * item.quantity) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="4" style="text-align:right; font-weight:bold; padding-top:1rem;">Total</td>
+      <td style="font-weight:bold; padding-top:1rem;">$<%= '%.2f' % @order.total %></td>
+    </tr>
+  </tfoot>
+</table>
+<% end %>

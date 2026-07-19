@@ -1,0 +1,29 @@
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2>Menu Items</h2>
+    <%= link_to "New Item", new_menu_item_path, class: "btn btn-primary" %>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @menu_items.each do |item| %>
+        <tr>
+          <td><strong><%= item.name %></strong></td>
+          <td>$<%= '%.2f' % item.price %></td>
+          <td><%= item.description %></td>
+          <td>
+            <%= link_to "Edit", edit_menu_item_path(item), class: "btn btn-secondary" %>
+            <%= link_to "Delete", item, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

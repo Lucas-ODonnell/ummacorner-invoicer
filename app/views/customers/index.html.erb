@@ -1,0 +1,29 @@
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2>Customers</h2>
+    <%= link_to "New Customer", new_customer_path, class: "btn btn-primary" %>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @customers.each do |customer| %>
+        <tr>
+          <td><%= link_to customer.name, customer %></td>
+          <td><%= customer.phone %></td>
+          <td><%= customer.address %></td>
+          <td>
+            <%= link_to "Edit", edit_customer_path(customer), class: "btn btn-secondary" %>
+            <%= link_to "Delete", customer, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

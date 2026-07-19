@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Invoice</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; color: #333; }
+      table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      th, td { padding: 0.5rem; border-bottom: 1px solid #ddd; text-align: left; }
+      th { background: #f8f9fa; }
+      .header { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+      .total { text-align: right; font-size: 1.2rem; font-weight: bold; margin-top: 1rem; }
+      .print-btn { margin-bottom: 1rem; }
+      @media print {
+        .print-btn { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-btn">
+      <button onclick="window.print()">🖨 Print Invoice</button>
+      <a href="javascript:history.back()">← Back</a>
+    </div>
+    <%= yield %>
+  </body>
+</html>

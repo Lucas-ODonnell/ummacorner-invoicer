@@ -1,0 +1,79 @@
+<%= form_with model: order, id: "order-form" do |f| %>
+  <% if order.errors.any? %>
+    <div class="errors">
+      <ul><% order.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %></ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <h3>Order Details</h3>
+    <label>Customer</label>
+    <%= f.select :customer_id, @customers.map { |c| [c.name, c.id] }, { prompt: "Select customer" } %>
+
+    <label>Date & Time</label>
+    <%= f.datetime_local_field :placed_at %>
+
+    <label>Notes</label>
+    <%= f.text_area :notes, rows: 2 %>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h3>Order Items</h3>
+      <button type="button" onclick="addOrderItem()" class="btn btn-primary">+ Add Item</button>
+    </div>
+
+    <div id="order-items">
+      <%= f.fields_for :order_items do |item_f| %>
+        <%= render "order_item_fields", f: item_f %>
+      <% end %>
+    </div>
+  </div>
+
+  <%= f.submit "Save Order", class: "btn btn-primary" %>
+  <%= link_to "Cancel", orders_path, class: "btn btn-secondary" %>
+<% end %>
+
+<template id="order-item-template">
+  <div class="order-item" style="display:grid; grid-template-columns: 2fr 2fr 1fr 1fr auto; gap:0.5rem; align-items:end; margin-bottom:0.5rem;">
+    <div>
+      <label>Item</label>
+      <select name="order[order_items_attributes][NEW_INDEX][menu_item_id]" onchange="fillPrice(this)">
+        <option value="">Select item</option>
+        <% @menu_items.each do |item| %>
+          <option value="<%= item.id %>" data-price="<%= item.price %>"><%= item.name %> ($<%= '%.2f' % item.price %>)</option>
+        <% end %>
+      </select>
+    </div>
+    <div>
+      <label>Modifications</label>
+      <input type="text" name="order[order_items_attributes][NEW_INDEX][modifications]" placeholder="e.g. no onions">
+    </div>
+    <div>
+      <label>Qty</label>
+      <input type="number" name="order[order_items_attributes][NEW_INDEX][quantity]" value="1" min="1">
+    </div>
+    <div>
+      <label>Price</label>
+      <input type="number" name="order[order_items_attributes][NEW_INDEX][price_at_time]" step="0.01" min="0">
+    </div>
+    <div>
+      <label>&nbsp;</label>
+      <button type="button" onclick="this.closest('.order-item').remove()" class="btn btn-danger">✕</button>
+    </div>
+  </div>
+</template>
+
+<script>
+  let itemIndex = <%= order.order_items.size %>;
+  function addOrderItem() {
+    const template = document.getElementById('order-item-template').innerHTML;
+    const html = template.replace(/NEW_INDEX/g, itemIndex++);
+    document.getElementById('order-items').insertAdjacentHTML('beforeend', html);
+  }
+  function fillPrice(select) {
+    const price = select.options[select.selectedIndex].dataset.price;
+    const row = select.closest('.order-item');
+    row.querySelector('input[name*="price_at_time"]').value = price;
+  }
+</script>

@@ -1,0 +1,12 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: John Doe
+  phone: "555-555-0001"
+  address: "123 Main St"
+
+two:
+  name: Jane Doe
+  phone: "555-555-0002"
+  address: "456 Oak Ave"
+
