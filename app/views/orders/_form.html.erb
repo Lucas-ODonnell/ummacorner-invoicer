@@ -11,7 +11,10 @@
     <%= f.select :customer_id, @customers.map { |c| [c.name, c.id] }, { prompt: "Select customer" } %>
 
     <label>Date & Time</label>
-    <%= f.datetime_local_field :placed_at %>
+    <div style="display:flex; gap:0.5rem;">
+      <%= f.date_field :placed_at_date, value: order.placed_at&.to_date %>
+      <%= f.time_field :placed_at_time, value: order.placed_at&.strftime('%H:%M'), style: "min-width: 120px;" %>
+    </div>
 
     <label>Notes</label>
     <%= f.text_area :notes, rows: 2 %>

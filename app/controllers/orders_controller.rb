@@ -14,6 +14,11 @@ class OrdersController < ApplicationController
   end
 
   def create
+    if params[:order][:placed_at_date].present?
+      date = params[:order].delete(:placed_at_date)
+      time = params[:order].delete(:placed_at_time) || '00:00'
+      params[:order][:placed_at] = Time.zone.parse("#{date} #{time}")
+    end
     @order = Order.new(order_params)
     if @order.save
       redirect_to @order, notice: "Order created successfully."

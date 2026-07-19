@@ -6,7 +6,7 @@ class CustomersController < ApplicationController
   end
 
   def show
-    @orders = @customer.orders.includes(:order_items).order(placed_at: :desc)
+    @orders = @customer.order.includes(:order_items).order(placed_at: :desc)
   end
 
   def new
